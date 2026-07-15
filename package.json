@@ -1,0 +1,14 @@
+{
+  "name": "conference-atlas-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "configure": "node scripts/configure.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/configure.mjs && node --check scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-07-15T02:38:59.752Z",
+  "records": [
+    {
+      "id": "example-paper-1",
+      "type": "paper",
+      "title": "Replace this example with an official conference record",
+      "abstract": "This starter record verifies the static build before a conference-specific source adapter is connected.",
+      "authors": "Example Author",
+      "authorAffiliations": [
+        {
+          "author": "Example Author",
+          "institution": "Example University",
+          "countryCode": "KR",
+          "sourceUrl": "https://example.org"
+        }
+      ],
+      "searchAliases": [
+        "예시 논문",
+        "한국"
+      ],
+      "group": "Main Conference",
+      "category": "Other",
+      "categoryTags": [
+        "Other"
+      ],
+      "areaTags": [],
+      "domainTags": [],
+      "clusterId": null,
+      "clusterLabel": "",
+      "embeddingClusterId": null,
+      "embeddingClusterKeywords": [],
+      "mapAvailable": false,
+      "status": "metadata_only",
+      "sourceType": "template_example",
+      "sourceUrl": "https://example.org",
+      "sourceCheckedAt": "2026-01-01T00:00:00Z",
+      "failureReason": "",
+      "availabilityStatus": "metadata",
+      "availabilityLabel": "Metadata only",
+      "pageUrl": "https://example.org",
+      "doi": "",
+      "doiUrl": "",
+      "openreviewUrl": "",
+      "projectPageUrl": "",
+      "pdfUrl": "",
+      "localPdfPath": "",
+      "localPosterPath": "",
+      "localSlidePath": "",
+      "localSupplementalPaths": [],
+      "bestAsset": "",
+      "bestAssetKind": "",
+      "hasPdf": false,
+      "hasPoster": false,
+      "hasSlide": false,
+      "decision": "",
+      "presentationType": "Poster",
+      "presentationLabels": [
+        "Poster"
+      ],
+      "session": "",
+      "roomName": "",
+      "startTime": "",
+      "endTime": "",
+      "upstream": {}
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "typeCounts": {
+      "paper": 1
+    },
+    "assetCounts": {
+      "pdf": 0,
+      "poster": 0,
+      "slide": 0
+    },
+    "availabilityCounts": {
+      "downloaded": 0,
+      "blocked": 0,
+      "metadata": 1,
+      "unavailable": 0
+    },
+    "categories": [
+      "Other"
+    ],
+    "groups": {
+      "paper": [
+        "Main Conference"
+      ],
+      "poster": [],
+      "workshop": []
+    },
+    "embedding": {
+      "status": "missing",
+      "recordCount": 1,
+      "staleReasons": [
+        "semantic_artifacts_not_built"
+      ]
+    }
+  }
+}

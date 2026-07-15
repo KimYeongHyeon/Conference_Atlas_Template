@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "conference-atlas-concepts/v1",
+  "fingerprints": {
+    "artifact": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "records": {},
+  "review": {},
+  "source": {
+    "recordCount": 1
+  },
+  "summary": {
+    "candidateRecordCount": 0,
+    "publishedRecordCount": 0,
+    "excludedRecordCount": 0,
+    "exclusionCounts": {}
+  }
+}

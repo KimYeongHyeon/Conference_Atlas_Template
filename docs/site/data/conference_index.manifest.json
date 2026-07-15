@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-07-15T02:38:59.752Z",
+  "indexArtifactFingerprint": "sha256:ffdd4789bad91d69a573d5e938982e871a32cae06004632f5f3fb4897bc7b93a",
+  "summary": {
+    "total": 1,
+    "typeCounts": {
+      "paper": 1
+    },
+    "assetCounts": {
+      "pdf": 0,
+      "poster": 0,
+      "slide": 0
+    },
+    "availabilityCounts": {
+      "downloaded": 0,
+      "blocked": 0,
+      "metadata": 1,
+      "unavailable": 0
+    },
+    "categories": [
+      "Other"
+    ],
+    "groups": {
+      "paper": [
+        "Main Conference"
+      ],
+      "poster": [],
+      "workshop": []
+    },
+    "embedding": {
+      "status": "missing",
+      "recordCount": 1,
+      "staleReasons": [
+        "semantic_artifacts_not_built"
+      ]
+    }
+  },
+  "startupUrl": "site/data/conference_startup.json",
+  "shards": [
+    {
+      "type": "paper",
+      "url": "site/data/shards/paper.json"
+    },
+    {
+      "type": "poster",
+      "url": "site/data/shards/poster.json"
+    },
+    {
+      "type": "workshop",
+      "url": "site/data/shards/workshop.json"
+    }
+  ]
+}
