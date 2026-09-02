@@ -120,6 +120,10 @@ export function mapSearchSummary(records, query) {
   if (state.tab !== "map" || !query) return "";
   const seedCount = records.filter((record) => state.mapSearchSeedIds.has(record.id)).length;
   const semanticCount = records.filter((record) => state.mapSearchSemanticIds.has(record.id)).length;
+  if (state.mapSearchKind === "in-browser") {
+    const score = state.mapSearchTopScore ? ` · top ${state.mapSearchTopScore.toFixed(2)}` : "";
+    return `${seedCount.toLocaleString()} semantic matches · in-browser index${score}`;
+  }
   if (state.mapSearchKind === "specter2-query") {
     const score = state.mapSearchTopScore ? ` · top ${state.mapSearchTopScore.toFixed(2)}` : "";
     return `${seedCount.toLocaleString()} SPECTER2 matches${score}`;

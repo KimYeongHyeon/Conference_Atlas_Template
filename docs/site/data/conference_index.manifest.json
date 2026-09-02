@@ -1,24 +1,26 @@
 {
-  "generatedAt": "2026-07-15T02:38:59.752Z",
-  "indexArtifactFingerprint": "sha256:ffdd4789bad91d69a573d5e938982e871a32cae06004632f5f3fb4897bc7b93a",
+  "generatedAt": "2026-09-02T13:45:51.261Z",
+  "indexArtifactFingerprint": "sha256:dc7637b3a3d7384bf741298697cac87c89ef15a0694d88c3547d47584e9934c4",
+  "peopleTopicsArtifactFingerprint": "sha256:a7ce72f19224de0ca0dabeea377ff8edcb458f5ca7656a3fc9137d57f527d55b",
   "summary": {
-    "total": 1,
+    "total": 6,
     "typeCounts": {
-      "paper": 1
+      "paper": 6
     },
     "assetCounts": {
-      "pdf": 0,
+      "pdf": 2,
       "poster": 0,
       "slide": 0
     },
     "availabilityCounts": {
-      "downloaded": 0,
+      "downloaded": 2,
       "blocked": 0,
-      "metadata": 1,
+      "metadata": 4,
       "unavailable": 0
     },
     "categories": [
-      "Other"
+      "Efficiency",
+      "Medical Imaging"
     ],
     "groups": {
       "paper": [
@@ -28,11 +30,10 @@
       "workshop": []
     },
     "embedding": {
-      "status": "missing",
-      "recordCount": 1,
-      "staleReasons": [
-        "semantic_artifacts_not_built"
-      ]
+      "status": "fresh",
+      "recordCount": 6,
+      "mapRecordCount": 6,
+      "staleReasons": []
     }
   },
   "startupUrl": "site/data/conference_startup.json",

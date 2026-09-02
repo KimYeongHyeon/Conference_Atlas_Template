@@ -176,7 +176,29 @@ async function getExtractor() {
   return extractorPromise;
 }
 
+// The build ships a zero-download "hash-lexical" index whose document vectors
+// come from the same vectorizeLexical() used for lexical fallback. Queries
+// embed locally with the identical function — no model download — while
+// imported SPECTER2 indexes keep using the transformers.js path.
+function usesInBrowserIndex() {
+  return denseIndex?.model?.kind === "hash-lexical";
+}
+
+function computeQueryVectorSync(query) {
+  const vector = vectorizeLexical(query);
+  const dense = new Float32Array(HASH_DIMENSION);
+  for (const [index, value] of vector) dense[index] = value;
+  const norm = Math.hypot(...dense) || 1;
+  for (let index = 0; index < dense.length; index += 1) dense[index] /= norm;
+  return dense;
+}
+
 async function computeQueryVector(query, cacheKey) {
+  if (usesInBrowserIndex()) {
+    const vector = computeQueryVectorSync(query);
+    queryVectorCache.set(cacheKey, vector);
+    return vector;
+  }
   const extractor = await getExtractor();
   const output = await extractor(query, { pooling: "mean", normalize: true });
   const vector = tensorToVector(output);
@@ -191,6 +213,11 @@ function notifySearchReady(cacheKey) {
 
 function ensureDenseQuery(query, cacheKey) {
   if (!denseIndex || queryVectorCache.has(cacheKey) || pendingQueries.has(cacheKey)) return;
+  if (usesInBrowserIndex()) {
+    queryVectorCache.set(cacheKey, computeQueryVectorSync(query));
+    notifySearchReady(cacheKey);
+    return;
+  }
   pendingQueries.add(cacheKey);
   computeQueryVector(query, cacheKey)
     .then(() => notifySearchReady(cacheKey))
@@ -251,6 +278,17 @@ export function semanticQuerySearch(query, records, options = {}) {
       pending: denseIndexLoading,
       message: denseIndexError,
       topScore: lexicalMatches[0]?.score || 0,
+    };
+  }
+  if (usesInBrowserIndex()) {
+    const cachedVector = queryVectorCache.get(cacheKey) || computeQueryVectorSync(query);
+    queryVectorCache.set(cacheKey, cachedVector);
+    const matches = scoreDense(cachedVector, records, limit);
+    return {
+      matches: matches.length ? matches : lexicalMatches,
+      source: "in-browser",
+      pending: false,
+      topScore: (matches[0] || lexicalMatches[0])?.score || 0,
     };
   }
   const cachedVector = queryVectorCache.get(cacheKey);

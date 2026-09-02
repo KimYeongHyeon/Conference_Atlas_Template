@@ -38,6 +38,7 @@ function topKeywords(records, limit = 6) {
 }
 
 function searchModeLabel() {
+  if (state.mapSearchKind === "in-browser") return "in-browser semantic";
   if (state.mapSearchKind === "specter2-query") return "SPECTER2 query";
   if (state.mapSearchKind === "specter2-loading") return "lexical match";
   if (state.mapSearchKind === "keyword-neighbor") return "keyword neighbors";
@@ -45,6 +46,9 @@ function searchModeLabel() {
 }
 
 function searchEvidenceText(records) {
+  if (state.mapSearchKind === "in-browser") {
+    return "Why highlighted: nearest records to the query under the precomputed in-browser embedding index.";
+  }
   if (state.mapSearchKind === "specter2-query") {
     return "Why highlighted: nearest records to the embedded query, then filtered by the current map scope.";
   }

@@ -1,4 +1,4 @@
-import { LOCAL_ASSET_PREFIX, REPO_CDN_BASE } from "./config.js";
+import { assetUrl as configAssetUrl } from "./config.js";
 import { els } from "./dom.js";
 import {
   assetLabel,
@@ -58,10 +58,10 @@ function assetActionLabel(record) {
 function assetUrl(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
-  const isLocalHost = ["localhost", "127.0.0.1", "0.0.0.0"].includes(window.location.hostname);
-  if (window.location.hostname.endsWith("github.io")) return `${REPO_CDN_BASE}${path}`;
-  if (!isLocalHost && String(path).startsWith("icml_2026_materials/") && !window.location.pathname.includes("/docs/")) return `${REPO_CDN_BASE}${path}`;
-  return new URL(`${LOCAL_ASSET_PREFIX}${path}`, window.location.href).href;
+  // Local assets (pdfs/<id>.pdf and other site-root files) resolve against
+  // the published site root in every hosting context (localhost, GitHub
+  // Pages, jsDelivr mirrors).
+  return configAssetUrl(path);
 }
 
 function fallbackPageUrl(record) {

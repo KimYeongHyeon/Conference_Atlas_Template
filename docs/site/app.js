@@ -964,7 +964,11 @@ function applyFilterChange({ clearQuery = false } = {}) {
 function rerenderActiveMapQuery() {
   if (state.tab !== "map") return;
   if (!normalize(state.query)) return;
-  void renderMap();
+  // Re-run the full filtered pipeline (getFilteredRecords → map semantic
+  // search) so a search index that finished loading after the first
+  // keystroke upgrades the running query from lexical to dense matches.
+  renderResults();
+  renderMap();
 }
 
 function openTrendRepresentative(recordId) {
@@ -1126,7 +1130,7 @@ async function init() {
   window.addEventListener("conference-semantic-search-ready", (event) => {
     if (state.tab !== "map") return;
     if (normalize(state.query) !== event.detail?.query) return;
-    renderMap();
+    rerenderActiveMapQuery();
   });
   els.tabs.forEach((button) => {
     button.addEventListener("click", () => {

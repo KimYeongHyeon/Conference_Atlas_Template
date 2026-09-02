@@ -58,8 +58,8 @@ export function renderAssetOpenFallback(record, assetPath, url) {
           <canvas data-pdf-canvas aria-label="${escapeHtml(record.title)} PDF preview"></canvas>
         </div>
         <div class="source-page-open pdfjs-error" data-pdf-error hidden>
-          <strong>Preview unavailable</strong>
-          <span>The local PDF could not be rendered in this browser.</span>
+          <strong>Rendered with the browser's built-in PDF viewer</strong>
+          <span>The enhanced preview (pdf.js) could not be loaded; if the page below stays blank, open the PDF in a new tab.</span>
           <a class="action primary" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">Open in new tab</a>
         </div>
       </div>
@@ -87,11 +87,28 @@ function setPdfToolbarState(shell, pageNum, pageCount, isBusy = false) {
   if (next) next.disabled = isBusy || pageNum >= pageCount;
 }
 
+// pdf.js comes from a CDN and can be unavailable (offline demos, blocked
+// networks). Every modern browser can render PDFs natively, so on failure the
+// stage swaps to an <iframe> pointing at the same asset.
+function mountNativePdfFallback(shell) {
+  const stage = shell.querySelector(".pdfjs-stage");
+  if (!stage || shell.querySelector("iframe[data-pdf-native]")) return;
+  const frame = document.createElement("iframe");
+  frame.setAttribute("data-pdf-native", "");
+  frame.src = shell.dataset.pdfSrc || "";
+  frame.title = shell.querySelector("[data-pdf-canvas]")?.getAttribute("aria-label") || "PDF preview";
+  frame.className = "pdf-native-frame";
+  frame.style.cssText = "width:100%;height:min(72vh,900px);border:0;background:#fff;";
+  stage.removeAttribute("hidden");
+  stage.replaceChildren(frame);
+  shell.querySelector(".pdfjs-scroll-cue")?.setAttribute("hidden", "");
+}
+
 function showPdfError(shell) {
+  mountNativePdfFallback(shell);
   shell.classList.add("has-error");
   shell.querySelector("[data-pdf-error]")?.removeAttribute("hidden");
-  shell.querySelector(".pdfjs-stage")?.setAttribute("hidden", "");
-  shell.querySelector("[data-pdf-status]").textContent = "Preview unavailable";
+  shell.querySelector("[data-pdf-status]").textContent = "Built-in viewer";
 }
 
 export async function mountPdfViewer(assetPath) {
