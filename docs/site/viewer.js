@@ -79,7 +79,9 @@ function fallbackPageLabel(record) {
 
 function sourcePageEmbeddable(url) {
   try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
+    const parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.replace(/^www\./, "");
     return ![
       "icml.cc",
       "openreview.net",

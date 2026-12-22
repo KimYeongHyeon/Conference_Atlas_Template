@@ -110,6 +110,11 @@ function validateRecord(record, label) {
   for (const key of ["id", "type", "title"]) {
     if (!String(record[key] || "").trim()) throw new Error(`records ${label}: missing ${key}`);
   }
+  for (const key of ["sourceUrl", "pageUrl", "pdfUrl", "projectPageUrl", "openreviewUrl", "doiUrl"]) {
+    if (record[key] && !/^https?:\/\//i.test(String(record[key]).trim())) {
+      throw new Error(`records.jsonl:${line}: ${key} must be an http(s) URL`);
+    }
+  }
   if (!["paper", "poster", "workshop"].includes(record.type)) {
     throw new Error(`records ${label}: type must be paper, poster, or workshop`);
   }
